@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>g1 | Capa simulada (2039) — Home</title>
+  <style>
+    :root{
+      --g1-red:#c4170c;
+      --g1-red-dark:#a51209;
+      --text:#111;
+      --muted:#5b5b5b;
+      --line:#e6e6e6;
+      --bg:#ffffff;
+      --chip:#f3f3f3;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--max); margin:0 auto; padding:0 16px;}
+
+    /* Header */
+    header{background:#fff;border-bottom:1px solid var(--line);}
+    .topbar{display:flex;align-items:center;gap:16px;padding:14px 0;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.4px;}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:var(--g1-red);
+      display:grid;place-items:center;color:#fff;font-weight:950;font-size:22px;line-height:1;
+    }
+    .brand .name{font-size:20px;line-height:1.1}
+    .brand .tag{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+    .search{
+      margin-left:auto;display:flex;gap:10px;align-items:center;flex:1;max-width:560px;
+    }
+    .search input{
+      width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none;
+    }
+    .search button{
+      padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:800;
+    }
+    .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;}
+
+    nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;}
+    .nav a{font-size:13px;font-weight:900;color:#222;padding:8px 10px;border-radius:999px;}
+    .nav a.active{background:rgba(196,23,12,.08);color:var(--g1-red);}
+
+    /* Breaking strip */
+    .breaking-strip{background:var(--g1-red);color:#fff;font-weight:950;text-transform:uppercase;letter-spacing:.4px;font-size:12px;padding:10px 0;}
+    .breaking-strip .row{display:flex;align-items:center;gap:10px;}
+    .pulse{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22);}
+
+    /* Main layout */
+    main{padding:16px 0 34px}
+    .layout{display:grid;grid-template-columns: 1.45fr .55fr;gap:24px;}
+    @media (max-width: 980px){.layout{grid-template-columns:1fr}.search{max-width:none}}
+
+    /* HERO */
+    .hero-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;}
+    .hero-media{height:320px;border-bottom:1px solid var(--line);background:#f5f5f5;}
+    .hero-body{padding:14px 16px 16px}
+    .kicker{margin:0 0 6px;font-size:12px;font-weight:950;color:var(--g1-red);text-transform:uppercase;letter-spacing:.4px;}
+    .hero-title{margin:0 0 8px;font-size:30px;line-height:1.12;letter-spacing:-.4px;font-weight:950;}
+    .hero-sub{margin:0 0 10px;font-size:15px;line-height:1.5;color:#222;font-weight:700;}
+    .byline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;font-weight:800;margin-bottom:12px;}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 10px;background:var(--chip);
+      border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:900;color:#222;
+    }
+    .pill strong{color:var(--g1-red)}
+
+    /* Sections and cards */
+    .section{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;}
+    .section h2{margin:0 0 10px;font-size:14px;font-weight:950;text-transform:uppercase;letter-spacing:.4px;color:#222;}
+    .stack{display:grid;grid-template-columns: 1fr 1fr;gap:14px;}
+    @media (max-width: 680px){
+      .stack{grid-template-columns:1fr}
+      .hero-title{font-size:26px}
+      .hero-media{height:240px}
+    }
+    .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:transform .08s ease, box-shadow .08s ease;}
+    .card:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.08);}
+    .media{height:150px;border-bottom:1px solid var(--line);background:#f5f5f5;}
+    .body{padding:12px}
+    .topic{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-size:12px;font-weight:950;color:#222;}
+    .badge{font-size:11px;font-weight:950;color:#fff;padding:4px 8px;border-radius:999px;letter-spacing:.2px;}
+    .b-politica{background:#3b3b3b}
+    .b-economia{background:#0d5f2a}
+    .b-empresas{background:#0a4c8a}
+    .b-clima{background:#6c4b9e}
+    .b-agro{background:#1f6f8b}
+    .b-esporte{background:#b36b00}
+    .title{margin:0 0 6px;font-size:16px;line-height:1.25;letter-spacing:-.2px;font-weight:950;}
+    .desc{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.5;font-weight:700;}
+    .stamp{color:var(--muted);font-size:12px;font-weight:800;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+    /* Sidebar */
+    aside .box{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin-bottom:14px;}
+    aside .box h3{margin:0 0 10px;font-size:14px;font-weight:950;letter-spacing:-.1px;}
+    .most-read{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .most-read li{border-top:1px solid var(--line);padding-top:10px;font-size:13px;font-weight:900;line-height:1.25;}
+    .most-read li:first-child{border-top:none;padding-top:0}
+    .most-read small{display:block;margin-top:4px;color:var(--muted);font-weight:800;}
+
+    /* SVG image helper */
+    .svgwrap{width:100%;height:100%;}
+    .svgwrap svg{width:100%;height:100%;display:block}
+
+    footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 30px;color:var(--muted);font-size:12px;}
+    .footer-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+    .note{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(196,23,12,.07);border:1px solid rgba(196,23,12,.18);color:#222;font-weight:900;}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand" aria-label="Marca">
+          <div class="logo">g1</div>
+          <div>
+            <div class="name">g1</div>
+            <span class="tag">Capa simulada — 22 de setembro de 2039</span>
+          </div>
+        </div>
+
+        <div class="search" role="search" aria-label="Busca">
+          <input type="search" placeholder="Buscar no g1 (simulação)..." aria-label="Buscar" />
+          <button type="button">Buscar</button>
+        </div>
+
+        <div class="meta" aria-label="Metadados">
+          <span>10h15</span>
+          <span>•</span>
+          <span>Atualizado</span>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegação">
+      <div class="container">
+        <div class="nav">
+          <a class="active" href="#home">Home</a>
+          <a href="#politica">Política</a>
+          <a href="#economia">Economia</a>
+          <a href="#empresas">Empresas</a>
+          <a href="#agro">Agro</a>
+          <a href="#clima">Clima</a>
+          <a href="#esporte">Esporte</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breaking-strip">
+    <div class="container">
+      <div class="row">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Breaking news</span>
+        <span style="opacity:.9;font-weight:800;text-transform:none">— ONU aprova tratado global para controle da Inteligência Artificial</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="home">
+    <div class="layout">
+      <!-- LEFT / MAIN -->
+      <section>
+        <!-- HERO -->
+        <article class="hero-card" aria-label="Manchete principal">
+          <div class="hero-media">
+            <!-- Inline SVG image (self-contained) -->
+            <div class="svgwrap" role="img" aria-label="ONU aprova tratado global para controle da IA (ilustração)">
+              <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gHero" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0b2a4a"/>
+                    <stop offset="0.55" stop-color="#1c5d8f"/>
+                    <stop offset="1" stop-color="#c4170c"/>
+                  </linearGradient>
+                  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="rgba(255,255,255,0)"/>
+                    <stop offset="0.5" stop-color="rgba(255,255,255,.18)"/>
+                    <stop offset="1" stop-color="rgba(255,255,255,0)"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1600" height="900" fill="url(#gHero)"/>
+                <path d="M0,670 C260,560 420,760 720,640 C1000,528 1180,760 1600,610 L1600,900 L0,900 Z" fill="rgba(0,0,0,.18)"/>
+                <rect x="-300" y="0" width="500" height="900" fill="url(#shine)" transform="skewX(-18) translate(720 0)" opacity="0.65"/>
+                <g fill="rgba(255,255,255,.12)">
+                  <circle cx="250" cy="210" r="90"/>
+                  <circle cx="1460" cy="170" r="120"/>
+                  <circle cx="1320" cy="340" r="55"/>
+                </g>
+                <g font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial" fill="#fff">
+                  <text x="80" y="120" font-size="46" font-weight="800">Geneva • 18 Jul 2037</text>
+                  <text x="80" y="190" font-size="82" font-weight="900">GLOBAL AI TREATY</text>
+                  <text x="80" y="260" font-size="44" font-weight="700" opacity="0.92">
+                    UN signs global rules for AI governance and safety
+                  </text>
+                </g>
+                <g transform="translate(80 320)" fill="rgba(255,255,255,.95)">
+                  <rect width="520" height="12" rx="6" opacity=".35"/>
+                  <rect y="28" width="680" height="12" rx="6" opacity=".28"/>
+                  <rect y="56" width="610" height="12" rx="6" opacity=".22"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-body">
+            <p class="kicker">Política • Genebra • 18 jul 2037</p>
+            <h1 class="hero-title">ONU aprova tratado global para controle da Inteligência Artificial</h1>
+            <p class="hero-sub">
+              Acordo histórico cria agência internacional com poder para suspender sistemas de IA considerados ameaça à humanidade.
+            </p>
+            <div class="byline">
+              <span>• Transparência algorítmica</span>
+              <span>• Limites a armas autônomas</span>
+              <span>• Agência supra-humana de ética</span>
+            </div>
+            <div class="hero-actions">
+              <a class="pill" href="#politica"><strong>▶</strong> Entenda o que muda</a>
+              <a class="pill" href="#politica"><strong>＋</strong> Veja os países signatários</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="section" aria-label="Destaques do dia">
+          <h2>Destaques do dia</h2>
+
+          <div class="stack">
+            <!-- LatamCoin -->
+            <a class="card" id="economia" href="#economia">
+              <div class="media">
+                <div class="svgwrap" role="img" aria-label="LatamCoin (ilustração)">
+                  <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="gCoin" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#0d5f2a"/>
+                        <stop offset="0.55" stop-color="#2aa86a"/>
+                        <stop offset="1" stop-color="#0a4c8a"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="1600" height="900" fill="url(#gCoin)"/>
+                    <g fill="rgba(255,255,255,.18)">
+                      <circle cx="380" cy="420" r="210"/>
+                      <circle cx="1260" cy="520" r="260"/>
+                    </g>
+                    <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                      <text x="80" y="140" font-size="70" font-weight="900">LatamCoin</text>
+                      <text x="80" y="215" font-size="36" font-weight="700" opacity=".92">Unified digital currency • Cross-border instant settlement</text>
+                      <text x="80" y="300" font-size="30" font-weight="700" opacity=".85">São Paulo • 4 Mar 2036</text>
+                    </g>
+                    <g transform="translate(80 350)" fill="rgba(255,255,255,.95)">
+                      <rect width="720" height="14" rx="7" opacity=".35"/>
+                      <rect y="34" width="600" height="14" rx="7" opacity=".25"/>
+                      <rect y="68" width="520" height="14" rx="7" opacity=".18"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="body">
+                <div class="topic">
+                  <span class="badge b-economia">Economia</span>
+                  <span>São Paulo • 4 mar 2036</span>
+                </div>
+                <h3 class="title">LatamCoin entra em circulação e desafia dólar digital</h3>
+                <p class="desc">Moeda quântica da América Latina promete reduzir custos de transações e fortalecer o comércio regional.</p>
+                <div class="stamp"><span>Entenda</span><span>•</span><span>Impactos</span><span>•</span><span>Como usar</span></div>
+              </div>
+            </a>
+
+            <!-- Sabesp IA -->
+            <a class="card" id="empresas" href="#empresas">
+              <div class="media">
+                <div class="svgwrap" role="img" aria-label="Sabesp prevê demanda química com IA (ilustração)">
+                  <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="gOps" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#0a4c8a"/>
+                        <stop offset="0.55" stop-color="#2b7bbb"/>
+                        <stop offset="1" stop-color="#111"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="1600" height="900" fill="url(#gOps)"/>
+                    <g fill="rgba(255,255,255,.12)">
+                      <rect x="120" y="220" width="520" height="300" rx="18"/>
+                      <rect x="700" y="190" width="780" height="360" rx="18"/>
+                      <rect x="120" y="560" width="1360" height="210" rx="18" opacity=".08"/>
+                    </g>
+                    <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                      <text x="80" y="140" font-size="64" font-weight="900">SABESP</text>
+                      <text x="80" y="210" font-size="36" font-weight="700" opacity=".92">100% AI forecasting for chemical demand</text>
+                      <text x="80" y="285" font-size="30" font-weight="700" opacity=".85">São Paulo • 10 Sep 2039</text>
+                    </g>
+                    <g transform="translate(80 330)" fill="rgba(255,255,255,.95)">
+                      <rect width="760" height="14" rx="7" opacity=".30"/>
+                      <rect y="34" width="640" height="14" rx="7" opacity=".22"/>
+                      <rect y="68" width="560" height="14" rx="7" opacity=".16"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="body">
+                <div class="topic">
+                  <span class="badge b-empresas">Empresas</span>
+                  <span>São Paulo • 10 set 2039</span>
+                </div>
+                <h3 class="title">Sabesp passa a prever 100% da demanda de produtos químicos com IA</h3>
+                <p class="desc">Sistema substitui modelos tradicionais e otimiza custos, estoques e segurança operacional no saneamento.</p>
+                <div class="stamp"><span>Eficiência</span><span>•</span><span>Risco</span><span>•</span><span>Governança</span></div>
+              </div>
+            </a>
+
+            <!-- Google IA Brasil -->
+            <a class="card" id="politica" href="#politica">
+              <div class="media">
+                <div class="svgwrap" role="img" aria-label="Google IA Brasil liderança (ilustração)">
+                  <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="gExec" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#111"/>
+                        <stop offset="0.55" stop-color="#5b5b5b"/>
+                        <stop offset="1" stop-color="#c4170c"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="1600" height="900" fill="url(#gExec)"/>
+                    <g fill="rgba(255,255,255,.16)">
+                      <circle cx="1350" cy="420" r="260"/>
+                      <rect x="120" y="260" width="980" height="18" rx="9" opacity=".25"/>
+                      <rect x="120" y="304" width="760" height="18" rx="9" opacity=".18"/>
+                      <rect x="120" y="348" width="840" height="18" rx="9" opacity=".12"/>
+                    </g>
+                    <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                      <text x="80" y="140" font-size="58" font-weight="900">GOOGLE • AI BRAZIL</text>
+                      <text x="80" y="210" font-size="36" font-weight="700" opacity=".92">New Country Manager appointment</text>
+                      <text x="80" y="285" font-size="30" font-weight="700" opacity=".85">São Paulo • 22 Sep 2039</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="body">
+                <div class="topic">
+                  <span class="badge b-politica">Tecnologia</span>
+                  <span>São Paulo • 22 set 2039</span>
+                </div>
+                <h3 class="title">Celso Luiz Moraes é promovido a Country Manager de IA do Google no Brasil</h3>
+                <p class="desc">Executivo assume a liderança da estratégia de IA no país, com foco em cloud, setor público e indústria.</p>
+                <div class="stamp"><span>Perfil</span><span>•</span><span>Agenda</span><span>•</span><span>Mercado</span></div>
+              </div>
+            </a>
+
+            <!-- Ártico sem gelo -->
+            <a class="card" id="clima" href="#clima">
+              <div class="media">
+                <div class="svgwrap" role="img" aria-label="Ártico sem gelo (ilustração)">
+                  <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="gArctic" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#6c4b9e"/>
+                        <stop offset="0.55" stop-color="#2b7bbb"/>
+                        <stop offset="1" stop-color="#e9f3ff"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="1600" height="900" fill="url(#gArctic)"/>
+                    <path d="M0,640 C280,560 420,720 720,640 C1020,560 1200,740 1600,610 L1600,900 L0,900 Z" fill="rgba(255,255,255,.22)"/>
+                    <path d="M0,720 C280,660 420,780 720,700 C1020,620 1200,820 1600,680 L1600,900 L0,900 Z" fill="rgba(0,0,0,.10)"/>
+                    <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                      <text x="80" y="140" font-size="64" font-weight="900">ARCTIC</text>
+                      <text x="80" y="210" font-size="36" font-weight="700" opacity=".92">First ice-free summer recorded</text>
+                      <text x="80" y="285" font-size="30" font-weight="700" opacity=".85">20 Aug 2035</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="body">
+                <div class="topic">
+                  <span class="badge b-clima">Clima</span>
+                  <span>Ártico • 20 ago 2035</span>
+                </div>
+                <h3 class="title">Ártico registra primeiro verão sem gelo da história</h3>
+                <p class="desc">Derretimento abre novas rotas marítimas, mas cientistas alertam para impactos irreversíveis no clima global.</p>
+                <div class="stamp"><span>Ciência</span><span>•</span><span>Economia</span><span>•</span><span>Risco global</span></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT / SIDEBAR -->
+      <aside aria-label="Coluna lateral">
+        <div class="box">
+          <h3>Mais lidas do dia</h3>
+          <ul class="most-read">
+            <li>Sabesp usa IA para prever demanda química: o que muda no saneamento<small>Empresas • 10 set 2039</small></li>
+            <li>O que muda com o tratado global de Inteligência Artificial<small>Política • 18 jul 2037</small></li>
+            <li>Quem é Celso Luiz Moraes e a agenda como líder de IA do Google no Brasil<small>Tecnologia • 22 set 2039</small></li>
+            <li>Como funciona a LatamCoin e quem pode usar<small>Economia • 4 mar 2036</small></li>
+            <li>Por que o Ártico sem gelo afeta o clima global<small>Clima • 20 ago 2035</small></li>
+          </ul>
+        </div>
+
+        <div class="box" id="agro">
+          <h3>Agro</h3>
+          <a class="card" href="#agro" style="display:block;">
+            <div class="media">
+              <div class="svgwrap" role="img" aria-label="Sementes quânticas (ilustração)">
+                <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gAgro" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#1f6f8b"/>
+                      <stop offset="0.55" stop-color="#2aa86a"/>
+                      <stop offset="1" stop-color="#f2c94c"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="1600" height="900" fill="url(#gAgro)"/>
+                  <path d="M0,660 C240,600 420,780 760,660 C1060,555 1240,800 1600,640 L1600,900 L0,900 Z" fill="rgba(0,0,0,.12)"/>
+                  <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                    <text x="80" y="140" font-size="60" font-weight="900">QUANTUM SEEDS</text>
+                    <text x="80" y="210" font-size="34" font-weight="700" opacity=".92">Desert-to-farm transformation</text>
+                    <text x="80" y="285" font-size="28" font-weight="700" opacity=".85">Nairobi • 12 Sep 2038</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="body">
+              <div class="topic">
+                <span class="badge b-agro">Agro</span>
+                <span>Nairóbi • 12 set 2038</span>
+              </div>
+              <h3 class="title">Sementes quânticas transformam desertos em áreas agrícolas</h3>
+              <p class="desc">Tecnologia aumenta produtividade em até 40% e reacende debate sobre segurança alimentar.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="box" id="esporte">
+          <h3>Esporte</h3>
+
+          <a class="card" href="#esporte" style="display:block; margin-bottom:12px;">
+            <div class="media">
+              <div class="svgwrap" role="img" aria-label="Copa do Mundo de Futebol Misto (ilustração)">
+                <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gBall" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#b36b00"/>
+                      <stop offset="0.55" stop-color="#c4170c"/>
+                      <stop offset="1" stop-color="#111"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="1600" height="900" fill="url(#gBall)"/>
+                  <g fill="rgba(255,255,255,.15)">
+                    <circle cx="1280" cy="430" r="240"/>
+                    <rect x="120" y="280" width="980" height="16" rx="8" opacity=".24"/>
+                    <rect x="120" y="320" width="760" height="16" rx="8" opacity=".16"/>
+                  </g>
+                  <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                    <text x="80" y="140" font-size="58" font-weight="900">MIXED WORLD CUP</text>
+                    <text x="80" y="210" font-size="34" font-weight="700" opacity=".92">Brazil wins on penalties</text>
+                    <text x="80" y="285" font-size="28" font-weight="700" opacity=".85">Barcelona • 15 Jul 2040</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="body">
+              <div class="topic">
+                <span class="badge b-esporte">Esporte</span>
+                <span>Barcelona • 15 jul 2040</span>
+              </div>
+              <h3 class="title">Brasil conquista a 1ª Copa do Mundo de Futebol Misto</h3>
+              <p class="desc">Seleção vence a Alemanha nos pênaltis em final histórica.</p>
+            </div>
+          </a>
+
+          <a class="card" href="#esporte" style="display:block;">
+            <div class="media">
+              <div class="svgwrap" role="img" aria-label="Beach Tennis LATAM (ilustração)">
+                <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gBT" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f2c94c"/>
+                      <stop offset="0.55" stop-color="#1f6f8b"/>
+                      <stop offset="1" stop-color="#b36b00"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="1600" height="900" fill="url(#gBT)"/>
+                  <path d="M0,720 C360,600 520,820 860,700 C1200,580 1340,820 1600,660 L1600,900 L0,900 Z" fill="rgba(255,255,255,.18)"/>
+                  <g fill="#fff" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial">
+                    <text x="80" y="140" font-size="56" font-weight="900">BEACH TENNIS LATAM</text>
+                    <text x="80" y="210" font-size="34" font-weight="700" opacity=".92">Keila Panza advances after upset win</text>
+                    <text x="80" y="285" font-size="28" font-weight="700" opacity=".85">Punta del Este • 18 Sep 2039</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="body">
+              <div class="topic">
+                <span class="badge b-esporte">Esporte</span>
+                <span>Punta del Este • 18 set 2039</span>
+              </div>
+              <h3 class="title">Keila Panza vence campeã do Camp Rona e avança no Beach Tennis LATAM</h3>
+              <p class="desc">Atleta brasileira supera favorita e se consolida entre os destaques do circuito latino-americano.</p>
+            </div>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div>g1 (simulação) • Informação confiável, do presente ao futuro.</div>
+        <div class="note">Conteúdo fictício para simulação editorial</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
